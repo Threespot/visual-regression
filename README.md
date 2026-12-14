@@ -208,6 +208,7 @@ Applied automatically before every screenshot:
 - Animations and transitions disabled
 - WordPress admin bar hidden
 - Wait for web fonts to load (`document.fonts.ready`)
+- Lazy images (`loading="lazy"`) switched to eager, so images below the fold load before the screenshot
 - Wait for all images to finish loading
 - Layout-settling delay (500 ms)
 
