@@ -300,3 +300,4 @@ Per-scenario fields:
 | `VRT_HTTP_USER`      | no              | HTTP Basic Auth username (Pantheon "Lock Icon" environments)           |
 | `VRT_HTTP_PASS`      | no              | HTTP Basic Auth password — required alongside `VRT_HTTP_USER`          |
 | `VRT_HTTP_ORIGIN`    | no              | restrict auth to a single origin (e.g. only the multidev, not prod)    |
+| `VRT_TIMEOUT`        | no              | per-test timeout in milliseconds (default 90000)                       |

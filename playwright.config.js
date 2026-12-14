@@ -17,6 +17,7 @@ module.exports = {
   testDir: path.join(__dirname, 'tests'),
   testMatch: '**/*.spec.js',
   fullyParallel: true,
+  timeout: Number(process.env.VRT_TIMEOUT) || 90_000,
   forbidOnly: false,
   retries: 0,
   reporter: [
