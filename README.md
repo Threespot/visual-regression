@@ -249,6 +249,7 @@ Documented here so the tool actually gets used:
 ## Caveats worth knowing
 
 - **WebKit on Linux/macOS ≠ Safari proper.** Playwright bundles WebKit, the rendering engine; not Safari itself. Catches most Safari layout issues but real Safari QA still belongs in manual review.
+- **Heights within 2px are compared, not failed.** Full-page captures of the same page can differ in height by a pixel from sub-pixel rounding (seen in Firefox). When the widths match and the heights differ by 2px or less, the shared area is compared. Larger differences still fail as a size mismatch.
 - **Network warm-up adds time.** The package hits every URL once at the start of a run to wake sleeping Pantheon environments; subsequent requests are fast.
 - **Content parity matters.** If local has fixtures and the baseline has client content, every page will diff. Pull live content via Terminus before testing, or use a dedicated multidev with stable test content.
 - **Cross-browser cost.** 3 browsers × 3 viewports × 15 scenarios = 135 screenshots per run. Parallelized but slow. Use `--browser=chrome` during iteration; full matrix before deploys.
