@@ -3,13 +3,29 @@ const pixelmatch = require('pixelmatch');
 
 const DEFAULT_THRESHOLD = 0.1;
 const DEFAULT_MAX_DIFF_PIXEL_RATIO = 0.01;
+const HEIGHT_TOLERANCE_PX = 2;
+
+function cropHeight(png, height) {
+  const cropped = new PNG({ width: png.width, height });
+  png.data.copy(cropped.data, 0, 0, png.width * height * 4);
+  return cropped;
+}
 
 function compareScreenshots(baselineBuffer, testBuffer, options = {}) {
   const threshold = options.threshold ?? DEFAULT_THRESHOLD;
   const maxDiffPixelRatio = options.maxDiffPixelRatio ?? DEFAULT_MAX_DIFF_PIXEL_RATIO;
 
-  const baseline = PNG.sync.read(baselineBuffer);
-  const test = PNG.sync.read(testBuffer);
+  let baseline = PNG.sync.read(baselineBuffer);
+  let test = PNG.sync.read(testBuffer);
+
+  // Full-page captures of the same page can differ in height by a pixel or
+  // two from sub-pixel rounding (seen in Firefox). Compare the shared area.
+  const heightDelta = Math.abs(baseline.height - test.height);
+  if (baseline.width === test.width && heightDelta > 0 && heightDelta <= HEIGHT_TOLERANCE_PX) {
+    const height = Math.min(baseline.height, test.height);
+    baseline = cropHeight(baseline, height);
+    test = cropHeight(test, height);
+  }
 
   if (baseline.width !== test.width || baseline.height !== test.height) {
     return {

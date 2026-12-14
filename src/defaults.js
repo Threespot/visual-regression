@@ -24,6 +24,11 @@ async function applyWordPressDefaults(page) {
     if (document.fonts && document.fonts.ready) {
       await document.fonts.ready;
     }
+    // Lazy images below the fold never start loading on their own, so the
+    // wait below would hang until the test times out. Load them eagerly.
+    document.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+      img.loading = 'eager';
+    });
     const images = Array.from(document.images);
     await Promise.all(
       images.map((img) =>
